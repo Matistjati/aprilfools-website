@@ -1,0 +1,262 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary: #ff6b3d;
+    --primary-dark: #e84e2a;
+    --accent: #00d9ff;
+    --secondary: #1a1a1a;
+    --text: rgba(255, 255, 255, 0.85);
+    --text-muted: rgba(255, 255, 255, 0.5);
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    color: var(--text);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* Background gradient wrapper */
+.gradient {
+    background: linear-gradient(
+        135deg,
+        color-mix(in srgb, var(--secondary) 80%, #ff6b3d 20%),
+        color-mix(in srgb, var(--secondary) 80%, #00d9ff 20%)
+    );
+    min-height: 100vh;
+}
+
+/* Hero */
+.hero {
+    color: white;
+    padding: clamp(80px, 12vw, 150px) 20px clamp(70px, 10vw, 130px);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.hero h1 {
+    font-size: clamp(2rem, 6vw, 4.5rem);
+    font-weight: 900;
+    margin-bottom: 16px;
+    letter-spacing: -1px;
+    color: white;
+    animation: fadeInDown 0.8s ease both;
+}
+
+.hero .subtitle {
+    font-size: clamp(0.95rem, 2.5vw, 1.35rem);
+    margin-bottom: 40px;
+    color: var(--accent);
+    animation: fadeInUp 0.8s ease 0.2s both;
+}
+
+.hero-details {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 50px;
+    animation: fadeInUp 0.8s ease 0.4s both;
+}
+
+.detail-item {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 20px 14px;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.detail-item .label {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--accent);
+    margin-bottom: 6px;
+}
+
+.detail-item .value {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: white;
+}
+
+/* Button */
+.cta-button {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: white;
+    padding: 14px 40px;
+    border-radius: 100px;
+    font-size: 1rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: 0 6px 20px rgba(255, 107, 61, 0.35);
+    animation: fadeInUp 0.8s ease 0.6s both;
+}
+
+.cta-button:hover {
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(255, 107, 61, 0.5);
+}
+
+/* Sections */
+.section {
+    padding: clamp(60px, 8vw, 100px) 20px;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+/* Section titles with code-style brackets */
+.section-title {
+    color: white;
+    font-size: 2.5rem;
+    font-weight: 900;
+    margin-bottom: 15px;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+}
+
+
+
+/* Rules */
+.rules-list {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    max-width: 680px;
+    margin: 0 auto;
+}
+
+.rule-item {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+}
+
+/* Diamond bullet instead of circle */
+.rule-icon {
+    flex-shrink: 0;
+    width: 12px;
+    height: 12px;
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    transform: rotate(45deg) translateX(5px);
+    border-radius: 2px;
+    margin-top: 9px;
+}
+
+.rule-text h3 {
+    font-size: 1.4rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--accent);
+    margin-bottom: 6px;
+}
+
+.rule-text p {
+    font-size: 1rem;
+    color: var(--text);
+    line-height: 1.7;
+}
+
+/* Past Editions - one button per row */
+.editions-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    max-width: 360px;
+    margin: 0 auto;
+}
+
+.editions-list .cta-button {
+    display: block;
+    text-align: center;
+    animation: none;
+    padding: 14px 20px;
+}
+
+/* Footer */
+footer {
+    background: var(--secondary);
+    color: white;
+    padding: 50px 20px;
+    text-align: center;
+    border-top: 3px solid var(--primary);
+}
+
+.footer-content {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.footer-text {
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 0.9rem;
+    margin-top: 10px;
+}
+
+.footer-text strong {
+    color: white;
+}
+
+/* Animations */
+@keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-30px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Line */
+.line {
+    width: 60px;
+    height: 2px;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    margin: 20px auto 40px;
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    .hero-details {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .cta-button {
+        width: 100%;
+        text-align: center;
+        padding: 14px 20px;
+    }
+
+    .rule-item {
+        gap: 14px;
+    }
+
+    .editions-list {
+        max-width: 100%;
+    }
+}
