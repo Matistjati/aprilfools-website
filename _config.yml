@@ -1,0 +1,14 @@
+title: "April Fools Contest"
+description: "Contest"
+baseurl: "/aprilfools"
+url: "https://matistjati.github.io"
+
+theme: null
+
+plugins: []
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - vendor/
